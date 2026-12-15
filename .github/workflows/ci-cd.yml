@@ -20,12 +20,11 @@ jobs:
         run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u marcoayala --password-stdin
 
       - name: Build Docker image
-        run: docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
+        run: docker build -t $IMAGE:${{ github.sha }} .
 
       - name: Push Docker image
         run: |
           docker push $IMAGE:${{ github.sha }}
-          docker push $IMAGE:latest
 
   # CD: despliega la imagen en OpenShift solo si el build terminó bien.
   deploy:

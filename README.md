@@ -26,8 +26,15 @@ docker run --rm -p 8000:8000 -e CHAO_URL=http://host.docker.internal:8001 ms-hol
 - Manifiestos en `k8s/`: ConfigMap (con `CHAO_URL`), Deployment, Service, HPA (1–3 réplicas)
   y Route con `tls.termination: edge`.
 - Pipeline `.github/workflows/ci-cd.yml` en cada push a `main`:
-  1. **build**: construye y sube `marcoayala/ms-hola:<github.sha>` a Docker Hub.
+  1. **build**: construye y sube `marcoayala/ms-hola-imagen:<github.sha>` a Docker Hub.
   2. **deploy**: `oc apply -f k8s/`, `oc set image` al tag del commit y `oc rollout status`.
 - Secrets del repo: `DOCKERHUB_PAT`, `OPENSHIFT_SERVER`, `OPENSHIFT_TOKEN`, `OPENSHIFT_NAMESPACE`.
 
 URL pública: `oc get route ms-hola` → `https://<host>/hola`.
+
+## Imagen en Docker Hub
+
+- Repositorio: `marcoayala/ms-hola-imagen`
+- Tag: el SHA del commit (`${{ github.sha }}`). No se usa `latest`.
+- `k8s/deployment.yaml` tiene fijo el último tag generado por el pipeline; en cada push el
+  pipeline cambia la imagen al nuevo SHA con `oc set image`.

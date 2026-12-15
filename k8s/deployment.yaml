@@ -18,8 +18,8 @@ spec:
     spec:
       containers:
         - name: ms-hola
-          # El pipeline reemplaza este tag por el SHA del commit con "oc set image".
-          image: marcoayala/ms-hola:latest
+          # Tag generado por el pipeline (SHA del commit). El pipeline lo actualiza con "oc set image".
+          image: marcoayala/ms-hola-imagen:594ff18eba28f567000714fb95d27fb279636f4c
           envFrom:
             - configMapRef:
                 name: ms-hola-config
