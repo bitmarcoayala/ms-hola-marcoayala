@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 env:
-  IMAGE: marcoayala/ms-hola
+  IMAGE: marcoayala/ms-hola-imagen
 
 jobs:
   # CI: construye la imagen y la publica en Docker Hub con el SHA del commit.
