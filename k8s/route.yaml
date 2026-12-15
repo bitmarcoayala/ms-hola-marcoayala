@@ -1,0 +1,14 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ms-hola
+  labels:
+    app: ms-hola
+spec:
+  to:
+    kind: Service
+    name: ms-hola
+  port:
+    targetPort: http
+  tls:
+    termination: edge

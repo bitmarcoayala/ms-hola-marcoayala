@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-hola
+  labels:
+    app: ms-hola
+    app.kubernetes.io/part-of: proyecto-final
+spec:
+  # Sin "replicas": las réplicas las maneja el HPA (min 1, max 3).
+  selector:
+    matchLabels:
+      app: ms-hola
+  template:
+    metadata:
+      labels:
+        app: ms-hola
+        app.kubernetes.io/part-of: proyecto-final
+    spec:
+      containers:
+        - name: ms-hola
+          # El pipeline reemplaza este tag por el SHA del commit con "oc set image".
+          image: marcoayala/ms-hola:latest
+          envFrom:
+            - configMapRef:
+                name: ms-hola-config
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          ports:
+            - containerPort: 8000
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /live
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3

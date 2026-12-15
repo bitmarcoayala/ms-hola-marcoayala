@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-hola-config
+data:
+  APP_NAME: ms-hola
+  APP_ENV: production
+  CHAO_URL: "http://ms-chao:8000"
