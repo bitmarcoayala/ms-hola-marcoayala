@@ -5,4 +5,4 @@ metadata:
 data:
   APP_NAME: ms-hola
   APP_ENV: production
-  CHAO_URL: "http://ms-chao:8000"
+  CHAO_URL: "http://ms-chaos:8000"
